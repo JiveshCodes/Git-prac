@@ -1,0 +1,136 @@
+PS G:\Git\Git prac> git init
+PS G:\Git\Git prac> git commit -m "1. First Commit"
+ create mode 100644 hello.txt
+PS G:\Git\Git prac> git log
+Author: JiveshCodes <jiveshg625@gmail.com>
+Date:   Tue Mar 31 19:46:17 2026 +0530
+    1. First Commit
+PS G:\Git\Git prac> git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)        modified:   hello.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")      
+PS G:\Git\Git prac> git add.hello.txt
+git: 'add.hello.txt' is not a git command. See 'git --help'.
+[main 5d586d0] 2. Update hello file to version 2
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+On branch main
+nothing to commit, working tree clean
+PS G:\Git\Git prac> git diff
+diff --git a/hello.txt b/hello.txt
+index 618e282..75d03a7 100644
+--- a/hello.txt
++++ b/hello.txt
+@@ -1,2 +1,3 @@
+ Hello Git 👋
+-This is version 2
+\ No newline at end of file
++This is version 3
++Learning Git is fun 🚀
+\ No newline at end of file
+PS G:\Git\Git prac> git add .
+PS G:\Git\Git prac> git commit -m "3. New version 3 is updated "       
+[main ab740ae] 3. New version 3 is updated
+PS G:\Git\Git prac> git log
+commit ab740aed226c57d85c061e05d9e222a67b130905 (HEAD -> main)
+Author: JiveshCodes <jiveshg625@gmail.com>
+
+commit 5d586d041090b476b9caf3956365527f59ca49bc
+Date:   Tue Mar 31 19:53:54 2026 +0530
+
+
+Author: JiveshCodes <jiveshg625@gmail.com>
+Date:   Tue Mar 31 19:46:17 2026 +0530
+    1. First Commit
+PS G:\Git\Git prac> git log --oneline
+ab740ae (HEAD -> main) 3. New version 3 is updated
+ea72d8b 1. First Commit
+* main
+PS G:\Git\Git prac> git branch feature1
+Switched to branch 'feature1'
+PS G:\Git\Git prac> git branch
+* feature1
+  main
+PS G:\Git\Git prac> git commit -m "4. Added branching changes in Hello.txt by feature1"  
+[feature1 2aadec9] 4. Added branching changes in Hello.txt by feature1 
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS G:\Git\Git prac> git checkout main
+PS G:\Git\Git prac> git checkout feature1
+PS G:\Git\Git prac> git checkout main    
+PS G:\Git\Git prac> git branch 
+  feature1
+* main
+Updating ab740ae..2aadec9
+ hello.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS G:\Git\Git prac> git log --oneline
+2aadec9 (HEAD -> main, feature1) 4. Added branching changes in Hello.txab740ae 3. New version 3 is updated
+ea72d8b 1. First Commit
+PS G:\Git\Git prac> git checkout -b feature2
+PS G:\Git\Git prac> git add hello.txt
+PS G:\Git\Git prac> git commit -m "5. Feature2 makes chnges in hello.txt by branch feature2"
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Switched to branch 'main'
+PS G:\Git\Git prac> git add.
+The most similar command is
+        add
+PS G:\Git\Git prac> git add .
+PS G:\Git\Git prac> git commit -m "6. Modified hello.txt by main branch"
+[main 85f2fe1] 6. Modified hello.txt by main branch
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+PS G:\Git\Git prac> git merge feature2
+Auto-merging hello.txt
+PS G:\Git\Git prac> git add hello.txt
+PS G:\Git\Git prac> git commit -m "7. Resolved the merge conflict"     
+PS G:\Git\Git prac> git status
+On branch main
+nothing to commit, working tree clean
+PS G:\Git\Git prac> git log -- oneline
+PS G:\Git\Git prac> git log --oneline 
+1a2b295 (HEAD -> main) 7. Resolved the merge conflict
+85f2fe1 6. Modified hello.txt by main branch
+b212230 (feature2) 5. Feature2 makes chnges in hello.txt by branch feature2
+2aadec9 (feature1) 4. Added branching changes in Hello.txt by feature1 
+ab740ae 3. New version 3 is updated
+ea72d8b 1. First Commit
+PS G:\Git\Git prac> git remote add origin https://github.com/JiveshCodes/Git-prac.git
+PS G:\Git\Git prac> git remote -v
+origin  https://github.com/JiveshCodes/Git-prac.git (fetch)
+origin  https://github.com/JiveshCodes/Git-prac.git (push)
+PS G:\Git\Git prac> git push -u origin main
+info: please complete authentication in your browser...
+Enumerating objects: 21, done.
+Counting objects: 100% (21/21), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (12/12), done.
+Writing objects: 100% (21/21), 1.88 KiB | 385.00 KiB/s, done.
+Total 21 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To https://github.com/JiveshCodes/Git-prac.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS G:\Git\Git prac> git push -u origin main
+branch 'main' set up to track 'origin/main'.
+Everything up-to-date
+PS G:\Git\Git prac>
+Oops, something went wrong.  Please report this bug with the details below.
+Report on GitHub: https://github.com/lzybkr/PSReadLine/issues/new
+-----------------------------------------------------------------------
+-----------------------------------------------------------------------
+PS G:\Git\Git prac> git add README.md
+PS G:\Git\Git prac> git commit -m "8. Adding a README.md"
+[main 3f5caa4] 8. Adding a README.md
+ 1 file changed, 267 insertions(+)
+ create mode 100644 README.md
+PS G:\Git\Git prac> git push
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 1.74 KiB | 1.74 MiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/JiveshCodes/Git-prac.git
+   1a2b295..3f5caa4  main -> main
+PS G:\Git\Git prac> 
